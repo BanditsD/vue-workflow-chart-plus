@@ -1,0 +1,62 @@
+{
+  "name": "vue-workflow-chart-plus",
+  "version": "0.1.0",
+  "description": "Vue 2 / Vue 3 通用流程图组件：在原 vue-workflow-chart 基础上增加视口层（自适应父容器、拖拽、缩放）",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "vue",
+    "vue2",
+    "vue3",
+    "workflow",
+    "chart",
+    "flowchart",
+    "dagre",
+    "viewer",
+    "zoom",
+    "pan"
+  ],
+  "main": "./index.js",
+  "module": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.vue",
+    "Viewer.vue",
+    "components",
+    "lib",
+    "styling.scss",
+    "LICENSE",
+    "README.md",
+    "PUBLISHING.md"
+  ],
+  "sideEffects": [
+    "**/*.vue",
+    "**/*.scss",
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "vue": "^2.6.14 || ^3.2.0"
+  },
+  "dependencies": {
+    "dagre": "^0.8.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.6.2",
+    "sass": "1.69.7",
+    "vite": "^4.5.5",
+    "vue": "3.4.38"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
