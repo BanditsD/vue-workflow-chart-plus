@@ -2,6 +2,10 @@
   "name": "vue-workflow-chart-plus",
   "version": "0.1.0",
   "description": "Vue 2 / Vue 3 通用流程图组件：在原 vue-workflow-chart 基础上增加视口层（自适应父容器、拖拽、缩放）",
+  "repository": "https://github.com/BanditsD/vue-workflow-chart-plus",
+  "author": {
+    "name": "pan.gao"
+  },
   "type": "module",
   "license": "GPL-3.0-or-later",
   "keywords": [
