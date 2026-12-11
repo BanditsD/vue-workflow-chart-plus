@@ -137,6 +137,33 @@ module.exports = {
 
 > 注意：`optimizeDeps.exclude` 只影响 Vite 的依赖预构建，**不会跳过 SFC 编译**，因此可以按需使用；真正需要避免的是把本包从 `vue-loader` / `plugin-vue` / `plugin-vue2` 的编译范围里排除。
 
+### TypeScript
+
+包内置 `index.d.ts`，包含 `props`、事件及数据结构的类型：
+
+```ts
+import WorkflowChart from "vue-workflow-chart-plus";
+import type {
+  WorkflowChartState,
+  WorkflowChartTransition,
+  WorkflowChartStateSemantic,
+  WorkflowChartSize,
+} from "vue-workflow-chart-plus";
+
+const states: WorkflowChartState[] = [
+  { id: "state_1", label: "State 1" },
+];
+const transitions: WorkflowChartTransition[] = [
+  { id: "transition_1", source: "state_1", target: "state_2" },
+];
+```
+
+说明：
+
+- 类型基于 Vue 的 `DefineComponent`，Vue 3 与 Vue 2.7+ 均可获得 props / 事件提示；
+- Vue 2.6 及以下版本的 TypeScript 类型系统没有 `DefineComponent`，可能无法获得完整类型提示（不影响 JS 使用）；
+- 使用 Volar / Vetur 时无需额外配置。
+
 ## 快速开始
 
 Vue 3：

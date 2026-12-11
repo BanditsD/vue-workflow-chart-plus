@@ -22,20 +22,25 @@
   ],
   "main": "./index.js",
   "module": "./index.js",
+  "types": "./index.d.ts",
   "exports": {
-    ".": "./index.js",
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
+    "index.d.ts",
     "index.vue",
     "Viewer.vue",
     "components",
     "lib",
     "styling.scss",
     "LICENSE",
-    "README.md",
-    "PUBLISHING.md"
+    "README.md"
   ],
   "sideEffects": [
     "**/*.vue",
