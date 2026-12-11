@@ -1,6 +1,6 @@
 # Workflow Charts for Vue.js（Vue 2 / Vue 3 通用增强版）
 
-![Workflow Chart of an investment proposal](https://github.com/BanditsD/vue-workflow-chart-plus/blob/main/assets/workflow-chart.png)
+![Workflow Chart of an investment proposal](https://cdn.jsdelivr.net/gh/BanditsD/vue-workflow-chart-plus@main/assets/workflow-chart.png)
 
 - [这是什么](#这是什么)
 - [改造来源与协议](#改造来源与协议)
