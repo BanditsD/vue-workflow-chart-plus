@@ -19,7 +19,7 @@
 
 ## 这是什么
 
-`vue-workflow-chart-plus` 用于把流程 / 工作流可视化。工作流由「状态（states）」和「连线（transitions）」组成，把数据传入组件后，内部会使用 [dagre](https://github.com/dagrejs/dagre) 自动计算布局并渲染。
+`vue-workflow-chart-plus` 用于把流程 / 工作流可视化。工作流由「状态（states）」和「连线（transitions）」组成，把数据传入组件后，内部会使用 [@dagrejs/dagre](https://github.com/dagrejs/dagre) 自动计算布局并渲染。
 
 本项目基于 [vue-workflow-chart](https://github.com/vue-workflow-chart/vue-workflow-chart) 改造而来，在保留原有 API 与样式体系的前提下：
 
@@ -347,11 +347,13 @@ data: () => ({
 - `Viewer` 同时实现 `beforeDestroy`（Vue 2）与 `beforeUnmount`（Vue 3）清理，避免监听器与 `ResizeObserver` 泄漏。
 - 新增 `.flow-chart-root` 根容器与 Viewer 相关 props / 工具栏样式。
 - 节点样式微调：`min-width: 100px`、`max-width: 140px`，标签保留换行（`white-space: pre`）。
+- 布局引擎依赖由 `dagre@0.8.5` 改为官方维护、自带 ESM 构建的 `@dagrejs/dagre@3.x`，解决 Vite 下安装包直接加载 CJS 导致的 `does not provide an export named 'default'` 报错；布局结果与上游可能有细微坐标差异。
 
 已知限制：
 
 - 依赖 DOM 测量（节点实际宽高），不支持 SSR；
-- 使用方必须编译 SFC 与 SCSS，并确保没有把本包排除在 `vue-loader` / `plugin-vue` / `plugin-vue2` 的编译范围之外（详见[强要求](#强要求不要排除本包的编译配置)）。
+- 使用方必须编译 SFC 与 SCSS，并确保没有把本包排除在 `vue-loader` / `plugin-vue` / `plugin-vue2` 的编译范围之外（详见[强要求](#强要求不要排除本包的编译配置)）；
+- `@dagrejs/dagre` 的 ESM 构建包含 `class` 等 ES2015+ 语法，如需支持 IE11 等旧浏览器，请将其加入 Babel / 转译范围。
 
 ## LICENSE
 
